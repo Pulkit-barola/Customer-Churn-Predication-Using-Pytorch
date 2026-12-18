@@ -1,16 +1,14 @@
 # Customer Churn Prediction System (PyTorch + FastAPI + Streamlit + SQLite)
 
-An industry-level, modular end-to-end Machine Learning & Deep Learning system that predicts customer churn using a custom **PyTorch Multi-Layer Perceptron (`ChurnMLP`)**, benchmarked against **Logistic Regression** and **Random Forest**, served via **FastAPI** and **Streamlit**, and audited in **SQLite**.
+An industry-level, modular end-to-end Machine Learning & Deep Learning system that predicts customer churn using a custom **PyTorch Multi-Layer Perceptron (`ChurnMLP`)**, benchmarked against **Logistic Regression** and **Random Forest**, served via **FastAPI** and an interactive 5-tab **Streamlit Command Center**, and audited in **SQLite**.
 
 ---
 
-## Key Features
-- **Real Benchmark Dataset:** Automated ingestion & schema validation of the IBM Telco Customer Churn dataset (`7,043` rows, `21` columns).
-- **Complete EDA:** Automated summary statistics (`eda_summary.json`) and Matplotlib/Seaborn visualizations.
-- **Leakage-Free Preprocessing:** Stratified train/val/test split, blank `TotalCharges` imputation, 5 engineered domain features, `ColumnTransformer` fit strictly on training data, and `pos_weight` class-imbalance handling.
-- **PyTorch Deep Learning from Scratch:** Custom `Dataset`, `DataLoader`, `ChurnMLP` (`Linear -> BatchNorm1d -> ReLU -> Dropout`), Kaiming initialization, `BCEWithLogitsLoss(pos_weight)`, `AdamW`, `ReduceLROnPlateau`, gradient clipping, and early stopping.
-- **Baseline Benchmarking:** Side-by-side comparison with Logistic Regression and Random Forest using Precision, Recall, F1-Score, ROC-AUC, and Confusion Matrices.
-- **Production Serving & Audit Trail:** FastAPI REST API + 4-tab Streamlit Dashboard + SQLite prediction logging.
+## Highlights & Observed Results
+- **Dataset:** IBM Telco Customer Churn (`7,043` rows, `21` columns, `26.54%` churn rate).
+- **PyTorch `ChurnMLP` (Test Set, `n = 1,409`):** **ROC-AUC `0.8465`** | **Recall `83.42%`** | F1 `0.6253` | Precision `0.5000`.
+- **Baselines:** Logistic Regression (ROC-AUC `0.8462`, Recall `79.68%`) and Random Forest (ROC-AUC `0.8439`, F1 `0.6349`).
+- **Universal Auto-PyTorch Engine:** Upload **any** binary classification `.csv`, `.xlsx`, or `.xls` file in the dashboard to auto-preprocess, train `ChurnMLP` + baselines live, and download scored predictions.
 
 ---
 
@@ -18,9 +16,10 @@ An industry-level, modular end-to-end Machine Learning & Deep Learning system th
 
 ```text
 ├── docs/
+│   ├── PROJECT_DOCUMENTATION.md    # Complete technical & user documentation
 │   ├── architecture.md             # Mermaid system architecture & component table
 │   ├── pytorch_mentor_guide.md     # Step-by-step PyTorch learning guide
-│   ├── model_evaluation_report.md  # Test-set metrics, confusion matrices, & insights
+│   ├── model_evaluation_report.md  # Test-set metrics, confusion matrices & insights
 │   ├── api_documentation.md        # FastAPI endpoints & sample payloads
 │   └── interview_qa.md             # Senior ML Engineer interview Q&A
 ├── src/
@@ -28,12 +27,12 @@ An industry-level, modular end-to-end Machine Learning & Deep Learning system th
 │   ├── logger.py                   # Rotating file + console logger
 │   ├── exceptions.py               # Domain exception hierarchy
 │   ├── data/                       # download.py, eda.py, preprocess.py
-│   ├── models/                     # dataset.py, churn_net.py, train.py, evaluate.py
+│   ├── models/                     # dataset.py, churn_net.py, train.py, evaluate.py, auto_trainer.py
 │   ├── db/                         # sqlite_store.py
 │   ├── api/                        # schemas.py, main.py (FastAPI)
-│   └── dashboard/                  # app.py (Streamlit)
-├── tests/                          # Unit & integration tests (pytest)
-├── artifacts/                      # Generated models, plots, reports, SQLite DB
+│   └── dashboard/                  # app.py (5-tab Streamlit Command Center)
+├── tests/                          # 8 automated unit & integration tests (pytest)
+├── artifacts/                      # Trained models, plots, reports
 └── requirements.txt
 ```
 
@@ -78,7 +77,8 @@ streamlit run src/dashboard/app.py
 
 ---
 
-## Documentation
+## Documentation Index
+- [Complete Project Documentation](docs/PROJECT_DOCUMENTATION.md)
 - [System Architecture](docs/architecture.md)
 - [PyTorch Step-by-Step Mentor Guide](docs/pytorch_mentor_guide.md)
 - [Model Evaluation Report](docs/model_evaluation_report.md)
