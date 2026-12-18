@@ -1,0 +1,66 @@
+{
+  "n_rows": 7043,
+  "n_columns": 21,
+  "duplicate_rows": 0,
+  "blank_total_charges_count": 11,
+  "churn_counts": {
+    "No": 5174,
+    "Yes": 1869
+  },
+  "churn_rate": 0.2654,
+  "categorical_columns_count": 16,
+  "numeric_summary": {
+    "tenure": {
+      "count": 7043.0,
+      "mean": 32.3711,
+      "std": 24.5595,
+      "min": 0.0,
+      "25%": 9.0,
+      "50%": 29.0,
+      "75%": 55.0,
+      "max": 72.0
+    },
+    "MonthlyCharges": {
+      "count": 7043.0,
+      "mean": 64.7617,
+      "std": 30.09,
+      "min": 18.25,
+      "25%": 35.5,
+      "50%": 70.35,
+      "75%": 89.85,
+      "max": 118.75
+    },
+    "TotalCharges_numeric": {
+      "count": 7032.0,
+      "mean": 2283.3004,
+      "std": 2266.7714,
+      "min": 18.8,
+      "25%": 401.45,
+      "50%": 1397.475,
+      "75%": 3794.7375,
+      "max": 8684.8
+    }
+  },
+  "churn_by_category": {
+    "Contract": {
+      "Month-to-month": 0.4271,
+      "One year": 0.1127,
+      "Two year": 0.0283
+    },
+    "InternetService": {
+      "DSL": 0.1896,
+      "Fiber optic": 0.4189,
+      "No": 0.074
+    },
+    "PaymentMethod": {
+      "Bank transfer (automatic)": 0.1671,
+      "Credit card (automatic)": 0.1524,
+      "Electronic check": 0.4529,
+      "Mailed check": 0.1911
+    },
+    "PaperlessBilling": {
+      "No": 0.1633,
+      "Yes": 0.3357
+    }
+  }
+}
